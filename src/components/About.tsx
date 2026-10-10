@@ -88,7 +88,7 @@ export default function About() {
     <section 
       ref={sectionRef} 
       id="about" 
-      className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-900/60"
+      className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-900/60 light:border-neutral-200"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         
@@ -104,11 +104,11 @@ export default function About() {
             <span className="text-xs font-semibold tracking-wider text-violet-400 uppercase">
               01 / About Me
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white light:text-neutral-900">
               <SplitText type="word" text="My Journey & Philosophy" />
             </h2>
           </div>
-          <p className="text-base sm:text-lg text-neutral-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-300 light:text-neutral-600 leading-relaxed">
             {portfolioData.aboutText}
           </p>
         </motion.div>
@@ -129,17 +129,17 @@ export default function About() {
                 variants={cardVariants}
                 style={{ transformStyle: "preserve-3d" }}
                 whileHover={hasHover ? { y: -6, scale: 1.02, borderColor: "rgba(168, 85, 247, 0.4)", z: 10 } : undefined}
-                className="relative overflow-hidden p-4 sm:p-6 lg:p-8 rounded-3xl bg-neutral-900/40 border border-neutral-800/80 transition-colors duration-300 group cursor-default"
+                className="relative overflow-hidden p-4 sm:p-6 lg:p-8 rounded-3xl bg-neutral-900/40 light:bg-white border border-neutral-800/80 light:border-neutral-200 transition-colors duration-300 group cursor-default"
               >
                 {/* Background lighting effect */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-violet-500/10 to-cyan-500/0 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500" />
-                
-                <p className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-1.5">
-                  <span className="bg-gradient-to-r from-white via-neutral-150 to-neutral-200 bg-clip-text text-transparent">
+
+                <p className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white light:text-neutral-900 mb-1.5">
+                  <span className="bg-gradient-to-r from-white via-neutral-150 to-neutral-200 light:from-neutral-900 light:via-neutral-800 light:to-neutral-700 bg-clip-text text-transparent">
                     <Counter value={stat.value} />
                   </span>
                 </p>
-                <p className="text-xs sm:text-sm font-medium text-neutral-400">
+                <p className="text-xs sm:text-sm font-medium text-neutral-400 light:text-neutral-500">
                   {stat.label}
                 </p>
               </motion.div>

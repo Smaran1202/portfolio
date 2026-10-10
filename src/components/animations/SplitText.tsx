@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, Variants } from "framer-motion";
 
 interface SplitTextProps {
@@ -10,6 +10,19 @@ interface SplitTextProps {
   type?: "char" | "word";
   once?: boolean;
   animateInline?: boolean; // If true, it uses useInView internally. If false, it inherits from parent motion.div
+}
+
+function useHasHover() {
+  const [hasHover, setHasHover] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(hover: hover)");
+    const check = () => setHasHover(mediaQuery.matches);
+    check();
+    mediaQuery.addEventListener("change", check);
+    return () => mediaQuery.removeEventListener("change", check);
+  }, []);
+  return hasHover;
 }
 
 export default function SplitText({
@@ -22,6 +35,7 @@ export default function SplitText({
 }: SplitTextProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(containerRef, { once, margin: "-100px" });
+  const hasHover = useHasHover();
 
   const parentVariants: Variants = {
     hidden: {},
@@ -38,11 +52,16 @@ export default function SplitText({
       opacity: 0,
       y: type === "char" ? 28 : 20,
       rotateZ: type === "char" ? 6 : 0,
+      filter: "blur(6px)",
     },
     visible: {
       opacity: 1,
       y: 0,
       rotateZ: 0,
+      filter: "blur(0px)",
+      // A lingering filter makes some Chromium builds stop painting text under a
+      // parent's background-clip:text gradient, so drop it once the reveal ends.
+      transitionEnd: { filter: "none" },
       transition: {
         type: "spring" as const,
         stiffness: type === "char" ? 200 : 150,
@@ -50,6 +69,19 @@ export default function SplitText({
       },
     },
   };
+
+  // Playful per-letter/word lift on hover — only on hover-capable devices so
+  // it never gets in the way of touch scrolling.
+  const hoverProps = hasHover
+    ? {
+        whileHover: {
+          y: type === "char" ? -6 : -3,
+          scale: type === "char" ? 1.15 : 1.04,
+          color: "#c4b5fd",
+          transition: { type: "spring" as const, stiffness: 400, damping: 12 },
+        },
+      }
+    : {};
 
   if (type === "char") {
     const words = text.split(" ");
@@ -68,7 +100,8 @@ export default function SplitText({
                 <motion.span
                   key={cIdx}
                   variants={childVariants}
-                  className="inline-block"
+                  className="inline-block cursor-default"
+                  {...hoverProps}
                 >
                   {char}
                 </motion.span>
@@ -98,7 +131,8 @@ export default function SplitText({
         >
           <motion.span
             variants={childVariants}
-            className="inline-block"
+            className="inline-block cursor-default"
+            {...hoverProps}
           >
             {item}
           </motion.span>

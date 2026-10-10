@@ -9,6 +9,7 @@ export interface Project {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  screenshot?: string;
   features: string[];
 }
 
@@ -17,6 +18,11 @@ export interface Experience {
   company: string;
   period: string;
   description: string[];
+}
+
+export interface Achievement {
+  title: string;
+  issuer: string;
 }
 
 export interface PortfolioData {
@@ -29,6 +35,7 @@ export interface PortfolioData {
   skillCategories: SkillCategory[];
   projects: Project[];
   experiences: Experience[];
+  achievements: Achievement[];
   socials: {
     email: string;
     github: string;
@@ -43,15 +50,15 @@ export const portfolioData: PortfolioData = {
   bio: "",
   aboutText: "My focus is on transforming complex language models into robust, autonomous workflows that solve real business problems. From optimizing retrieval context to orchestrating multi-agent systems, I design systems that reason, search, and execute tasks reliably. Previously, as an AI Intern at VISWAM.AI, I collaborated on Meta-partnered initiatives to enhance native language LLMs. I am dedicated to bridging engineering gaps, building software that behaves predictably, scales efficiently, and delivers intuitive user experiences.",
   stats: [
-    { label: "AI Products Built", value: "5 Shipped" },
-    { label: "Production Deployments", value: "100% Active" },
-    { label: "Agentic Workflows", value: "5+ Deployed" },
-    { label: "End-to-End Projects", value: "5+ Delivered" }
+    { label: "Public Repositories", value: "15+" },
+    { label: "Featured Case Studies", value: "3" },
+    { label: "Live Production Deploys", value: "2" },
+    { label: "Multilingual Tokens Processed", value: "50K+" }
   ],
   skillCategories: [
     {
       title: "Agentic AI & LLMs",
-      skills: ["LangGraph / LangChain", "Multi-Agent Systems", "Retrieval-Augmented Generation (RAG)", "Vector Databases (Qdrant, ChromaDB, FAISS)", "Semantic Search & BM25", "Function Calling / Tool Use", "Prompt Engineering"]
+      skills: ["LangGraph / LangChain", "Multi-Agent Systems", "Retrieval-Augmented Generation (RAG)", "Vector Databases (Qdrant, ChromaDB)", "Semantic Search & BM25", "PyTorch", "Prompt Engineering"]
     },
     {
       title: "Core Languages",
@@ -63,16 +70,17 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Cloud & Infrastructure",
-      skills: ["Google Cloud Platform (GCP)", "Vertex AI / Model Registry", "Gemini & Groq API Nodes", "Docker Containerization", "Git & GitHub CI/CD Actions", "PostgreSQL & pgvector", "MongoDB", "Vercel Serverless"]
+      skills: ["Google Cloud Platform (GCP)", "Vertex AI / Model Registry", "Gemini API", "Docker Containerization", "Git & GitHub CI/CD Actions", "PostgreSQL & pgvector", "MongoDB", "Vercel & Railway"]
     }
   ],
   projects: [
     {
       title: "AgentOS",
       description: "An enterprise-grade orchestration workspace coordinating multi-agent systems via LangGraph to parse, execute RAG chats, and perform codebase analysis over imported GitHub repositories.",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Gemini", "Qdrant Cloud", "LangGraph", "Clerk"],
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "Gemini", "Qdrant Cloud", "LangGraph", "Clerk"],
       liveUrl: "https://agent-os-seven-theta.vercel.app/",
       githubUrl: "https://github.com/Smaran1202/Agent-OS",
+      screenshot: "/agentos-screenshot.png",
       features: [
         "Architected a LangGraph multi-agent system combining Planner, Researcher, and Reporter agents with dynamic routing",
         "Designed a hybrid retrieval pipeline combining Qdrant Cloud dense embeddings and BM25 sparse lexical indexing",
@@ -83,9 +91,10 @@ export const portfolioData: PortfolioData = {
     {
       title: "DocIntel",
       description: "A multi-cloud SaaS AI document intelligence platform utilizing advanced OCR pipelines and semantic search to extract risk vectors and generate contextual analyses.",
-      tags: ["React.js", "FastAPI", "PostgreSQL", "ChromaDB", "Google Gemini", "Tesseract OCR", "SQLAlchemy"],
+      tags: ["React.js", "FastAPI", "PostgreSQL", "ChromaDB", "Google Gemini", "JWT", "Tesseract OCR", "SQLAlchemy"],
       liveUrl: "https://doc-intel-olive.vercel.app/",
       githubUrl: "https://github.com/Smaran1202/DocIntel",
+      screenshot: "/docintel-screenshot.png",
       features: [
         "Built high-throughput document ingestion workers using FastAPI and PostgreSQL with schema-level tenant isolation",
         "Integrated Tesseract OCR with adaptive image preprocessing to ingest and structure scan-heavy PDF and DOCX formats",
@@ -94,16 +103,15 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      title: "VeriDocs",
-      description: "A semantic analysis platform optimized for comparative document parsing, automated contract review, and verified citation mapping.",
-      tags: ["React", "Vite", "FastAPI", "Groq API", "Sentence-Transformers", "FAISS", "BM25"],
-      liveUrl: "https://veridocs-two.vercel.app/",
-      githubUrl: "https://github.com/Smaran1202/veridocs",
+      title: "LivingArchitecture",
+      description: "A self-hosted tool that tracks how a codebase's architecture evolves over time, turning raw commit history into an interactive, explorable timeline of diagrams.",
+      tags: ["Next.js", "TypeScript", "FastAPI", "LangGraph", "Gemini", "Qdrant", "PostgreSQL", "Mermaid"],
+      githubUrl: "https://github.com/Smaran1202/LivingArchitecture",
       features: [
-        "Engineered a low-latency document comparison engine capable of real-time diff-checking and theme extraction",
-        "Designed a hybrid search indexing structure using FAISS and BM25 for precise query matching with exact citations",
-        "Configured high-concurrency LLM inference nodes powered by Groq API, reducing response latency by 60%",
-        "Built a clean, dynamic dashboard displaying document intelligence charts and key tabular insights"
+        "Built a GitHub ingestion pipeline using webhooks and polling to continuously fetch commit history",
+        "Designed a LangGraph agent that classifies file-level changes as structural or cosmetic using RAG context over Gemini embeddings stored in Qdrant",
+        "Generated valid Mermaid architecture diagrams via LLM-driven node operations to visualize codebase structure at any commit",
+        "Built an interactive timeline UI to scrub through architecture snapshots, verified against manual review with 100% PR-level agreement across 20 commits"
       ]
     }
   ],
@@ -120,10 +128,16 @@ export const portfolioData: PortfolioData = {
       ]
     }
   ],
+  achievements: [
+    { title: "National AI/ML Hackathon Participant", issuer: "IIT Hyderabad, AVEVA (YUVAAN)" },
+    { title: "Deloitte Data Analytics Job Simulation", issuer: "Forage" },
+    { title: "Python for Data Professionals: Beginner to Advanced", issuer: "Codebasics" },
+    { title: "MERN Full Stack Development", issuer: "Blackbucks" }
+  ],
   socials: {
     email: "smaran1244@gmail.com",
     github: "https://github.com/Smaran1202",
-    linkedin: "https://www.linkedin.com/in/smaran-pidathala-9756b527b/"
+    linkedin: "https://www.linkedin.com/in/smaran-pidathala/"
   }
 };
 

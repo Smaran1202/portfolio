@@ -48,8 +48,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-900/60">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <section id="contact" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-900/60 light:border-neutral-200">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-12 lg:gap-16">
         
         {/* Left Side: Text and direct contact info */}
         <motion.div
@@ -57,16 +57,16 @@ export default function Contact() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="lg:col-span-5 space-y-8"
+          className="min-w-0 lg:col-span-5 space-y-8"
         >
           <div className="space-y-3">
             <span className="text-xs font-semibold tracking-wider text-violet-400 uppercase">
-              05 / Connect
+              06 / Connect
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white light:text-neutral-900 leading-tight">
               <SplitText type="word" text="Let's Architect Production-Ready AI Systems" />
             </h2>
-            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-300 light:text-neutral-600 leading-relaxed">
               Whether you are looking to hire an AI Engineer, collaborate on Agentic RAG workflows, or discuss scalable Next.js and FastAPI patterns, let&apos;s connect.
             </p>
           </div>
@@ -75,14 +75,14 @@ export default function Contact() {
             <motion.a
               href={`mailto:${portfolioData.socials.email}`}
               whileHover={{ y: -3, borderColor: "rgba(168, 85, 247, 0.4)" }}
-              className="inline-flex items-center gap-3 p-4 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 transition-colors duration-300 w-full sm:w-fit group"
+              className="inline-flex items-center gap-3 p-4 rounded-2xl bg-neutral-900/40 light:bg-white border border-neutral-800/80 light:border-neutral-200 transition-colors duration-300 w-full sm:w-fit group"
             >
-              <div className="p-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-violet-400 group-hover:text-white transition-colors duration-300">
+              <div className="p-2.5 rounded-xl bg-neutral-950 light:bg-neutral-50 border border-neutral-800 light:border-neutral-200 text-violet-400 group-hover:text-white light:group-hover:text-violet-600 transition-colors duration-300">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs text-neutral-500 font-medium">Direct Email</p>
-                <p className="text-sm font-semibold text-white group-hover:text-violet-300 transition-colors">
+                <p className="text-sm font-semibold text-white light:text-neutral-900 group-hover:text-violet-300 light:group-hover:text-violet-600 transition-colors">
                   {portfolioData.socials.email}
                 </p>
               </div>
@@ -92,23 +92,23 @@ export default function Contact() {
 
         {/* Right Side: Interactive Form */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
           <form
             onSubmit={handleSubmit}
-            className="p-8 sm:p-10 rounded-3xl bg-neutral-900/30 border border-neutral-800/80 space-y-6 relative overflow-hidden"
+            className="p-8 sm:p-10 rounded-3xl bg-neutral-900/30 light:bg-white border border-neutral-800/80 light:border-neutral-200 space-y-6 relative overflow-hidden"
           >
             {/* Background decorative glow */}
             <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-violet-500/5 rounded-full blur-3xl -z-10" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 gap-6">
               {/* Name Input */}
               <div className="space-y-2">
-                <label htmlFor="name" className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+                <label htmlFor="name" className="text-xs font-semibold text-neutral-400 light:text-neutral-500 uppercase tracking-wider">
                   Full Name
                 </label>
                 <input
@@ -118,13 +118,13 @@ export default function Contact() {
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                   placeholder="John Doe"
-                  className="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800/80 focus:border-violet-500/80 focus:outline-none text-white text-base sm:text-sm transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-neutral-950 light:bg-neutral-50 border border-neutral-800/80 light:border-neutral-200 focus:border-violet-500/80 focus:outline-none text-white light:text-neutral-900 text-base sm:text-sm transition-colors"
                 />
               </div>
 
               {/* Email Input */}
               <div className="space-y-2">
-                <label htmlFor="email" className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+                <label htmlFor="email" className="text-xs font-semibold text-neutral-400 light:text-neutral-500 uppercase tracking-wider">
                   Email Address
                 </label>
                 <input
@@ -134,14 +134,14 @@ export default function Contact() {
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                   placeholder="john@example.com"
-                  className="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800/80 focus:border-violet-500/80 focus:outline-none text-white text-base sm:text-sm transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-neutral-950 light:bg-neutral-50 border border-neutral-800/80 light:border-neutral-200 focus:border-violet-500/80 focus:outline-none text-white light:text-neutral-900 text-base sm:text-sm transition-colors"
                 />
               </div>
             </div>
 
             {/* Message Area */}
             <div className="space-y-2">
-              <label htmlFor="message" className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+              <label htmlFor="message" className="text-xs font-semibold text-neutral-400 light:text-neutral-500 uppercase tracking-wider">
                 Message
               </label>
               <textarea
@@ -151,7 +151,7 @@ export default function Contact() {
                 value={formState.message}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                 placeholder="Hi Siva, I would love to collaborate on a new project..."
-                className="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800/80 focus:border-violet-500/80 focus:outline-none text-white text-base sm:text-sm transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-neutral-950 light:bg-neutral-50 border border-neutral-800/80 light:border-neutral-200 focus:border-violet-500/80 focus:outline-none text-white light:text-neutral-900 text-base sm:text-sm transition-colors resize-none"
               />
             </div>
 

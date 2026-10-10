@@ -17,9 +17,10 @@ const skills: Skill[] = [
   { name: "LangGraph / LangChain", category: "ai", weight: 3 },
   { name: "Retrieval-Augmented Generation (RAG)", shortName: "RAG", category: "ai", weight: 3 },
   { name: "Multi-Agent Systems", category: "ai", weight: 2 },
-  { name: "Vector Databases (Qdrant, ChromaDB, FAISS)", shortName: "Vector Databases", category: "ai", weight: 2 },
+  { name: "Vector Databases (Qdrant, ChromaDB)", shortName: "Vector Databases", category: "ai", weight: 2 },
   { name: "Semantic Search & BM25", shortName: "Semantic Search", category: "ai", weight: 2 },
   { name: "Function Calling / Tool Use", shortName: "Tool Use & Functions", category: "ai", weight: 2 },
+  { name: "PyTorch", category: "ai", weight: 2 },
   { name: "Prompt Engineering", category: "ai", weight: 2 },
 
   // Web & API Architecture (web)
@@ -43,12 +44,13 @@ const skills: Skill[] = [
   // Cloud & Infrastructure (cloud)
   { name: "Google Cloud Platform (GCP)", shortName: "GCP", category: "cloud", weight: 2 },
   { name: "Vertex AI / Model Registry", shortName: "Vertex AI", category: "cloud", weight: 2 },
-  { name: "Gemini & Groq API Nodes", shortName: "Gemini & Groq", category: "cloud", weight: 2 },
+  { name: "Gemini API", category: "cloud", weight: 2 },
   { name: "Docker Containerization", shortName: "Docker", category: "cloud", weight: 2 },
   { name: "Git & GitHub CI/CD Actions", shortName: "Git & GitHub", category: "cloud", weight: 2 },
   { name: "PostgreSQL & pgvector", shortName: "PostgreSQL", category: "cloud", weight: 2 },
   { name: "MongoDB", category: "cloud", weight: 1 },
-  { name: "Vercel Serverless", shortName: "Vercel", category: "cloud", weight: 2 }
+  { name: "Vercel Serverless", shortName: "Vercel", category: "cloud", weight: 2 },
+  { name: "Railway", category: "cloud", weight: 1 }
 ];
 
 const FILTER_CATEGORIES = [
@@ -72,7 +74,7 @@ const getPillStyles = (weight: number) => {
         style: {
           border: "1px solid rgba(167, 139, 250, 0.5)", // Soft purple border
           background: "rgba(167, 139, 250, 0.08)", // Soft purple glow background
-          color: "#f4f4f5", // Off-white text
+          color: "var(--tier1-text)",
         },
         className: "text-xs sm:text-sm font-semibold px-3 py-1.5 sm:py-2.5 sm:px-5", // 12px text on mobile, 14px on desktop
       };
@@ -81,7 +83,7 @@ const getPillStyles = (weight: number) => {
         style: {
           border: "0.5px solid var(--card-border)", // Tertiary border token
           background: "var(--card-bg)", // Secondary card bg token
-          color: "#e4e4e7", // Zinc-200 text
+          color: "var(--tier2-text)",
         },
         className: "text-[12px] sm:text-[13px] font-medium px-3 py-1.5 sm:px-4.5", // 12px text on mobile, 13px on desktop
       };
@@ -92,7 +94,7 @@ const getPillStyles = (weight: number) => {
           border: "0.5px solid var(--card-border)", // Tertiary border token
           background: "transparent", // Transparent background
           opacity: 0.85, // Reduced opacity
-          color: "#a1a1aa", // Zinc-400 text
+          color: "var(--tier3-text)",
         },
         className: "text-[11px] sm:text-xs font-normal px-2.5 py-1.5 sm:px-4", // 11px text on mobile, 12px on desktop
       };
@@ -184,8 +186,8 @@ export default function SkillsGrid() {
               onClick={() => setActiveCategory(cat.key)}
               className={`h-10 px-5 text-xs sm:text-sm font-semibold rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation select-none ${
                 isActive
-                  ? "bg-white text-neutral-950 border-none shadow-md shadow-white/5"
-                  : "bg-[var(--card-bg)] text-[var(--muted)] border-[0.5px] border-[var(--card-border)] hover:text-white hover:border-neutral-500"
+                  ? "bg-white light:bg-neutral-900 text-neutral-950 light:text-white border-none shadow-md shadow-white/5 light:shadow-black/10"
+                  : "bg-[var(--card-bg)] text-[var(--muted)] border-[0.5px] border-[var(--card-border)] hover:text-white light:hover:text-neutral-900 hover:border-neutral-500 light:hover:border-neutral-400"
               }`}
             >
               {cat.label}

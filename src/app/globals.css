@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark is the default theme. .light on <html> flips the tokens below and
+   unlocks the light: variant used throughout components. */
+@custom-variant light (&:where(.light, .light *));
+
 :root {
   --background: #09090b;
   --foreground: #f4f4f5;
@@ -9,6 +13,45 @@
   --muted: #71717a;
   --card-bg: rgba(24, 24, 27, 0.6);
   --card-border: rgba(63, 63, 70, 0.4);
+  --tier1-text: #f4f4f5;
+  --tier2-text: #e4e4e7;
+  --tier3-text: #a1a1aa;
+  --sheen-color: rgba(255, 255, 255, 0.1);
+  --aurora-violet: rgba(139, 92, 246, 0.26);
+  --aurora-cyan: rgba(6, 182, 212, 0.18);
+  --aurora-pink: rgba(217, 70, 239, 0.14);
+  --dot-color: rgba(167, 139, 250, 0.22);
+  --bubble-border: rgba(196, 181, 253, 0.22);
+  --bubble-fill: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.16), rgba(167, 139, 250, 0.06) 45%, rgba(6, 182, 212, 0.04) 70%, transparent 75%);
+  --bubble-shadow: inset 0 0 18px rgba(167, 139, 250, 0.14), 0 0 24px rgba(139, 92, 246, 0.1);
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  --grain-opacity: 0.05;
+  --grain-blend: overlay;
+}
+
+.light {
+  --background: #fafafa;
+  --foreground: #18181b;
+  --primary: #7c3aed;
+  --primary-glow: rgba(124, 58, 237, 0.1);
+  --accent: #0891b2;
+  --muted: #71717a;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --tier1-text: #18181b;
+  --tier2-text: #27272a;
+  --tier3-text: #52525b;
+  --sheen-color: rgba(0, 0, 0, 0.06);
+  --aurora-violet: rgba(139, 92, 246, 0.22);
+  --aurora-cyan: rgba(6, 182, 212, 0.18);
+  --aurora-pink: rgba(236, 72, 153, 0.13);
+  --dot-color: rgba(109, 40, 217, 0.18);
+  --bubble-border: rgba(124, 58, 237, 0.18);
+  --bubble-fill: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9), rgba(167, 139, 250, 0.12) 45%, rgba(6, 182, 212, 0.07) 70%, transparent 75%);
+  --bubble-shadow: inset 0 0 16px rgba(124, 58, 237, 0.1), 0 4px 22px rgba(124, 58, 237, 0.08);
+  --vignette: radial-gradient(ellipse at center, transparent 60%, rgba(124, 58, 237, 0.06) 100%);
+  --grain-opacity: 0.03;
+  --grain-blend: multiply;
 }
 
 @theme inline {
@@ -26,6 +69,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease;
 }
 
 body {
@@ -33,6 +78,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom scrollbar for premium feel */
@@ -51,5 +97,93 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* Kinetic-typography marquee band */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Premium background: aurora glow, dot grid, glass bubbles, grain */
+.bg-aurora,
+.bg-bubble {
+  will-change: transform;
+}
+
+.bg-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  opacity: 0.55;
+}
+
+.bg-bubble {
+  border: 1px solid var(--bubble-border);
+  background: var(--bubble-fill);
+  box-shadow: var(--bubble-shadow);
+}
+
+.bg-vignette {
+  background: var(--vignette);
+}
+
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+
+@keyframes aurora-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(110px, 70px) scale(1.12); }
+}
+
+@keyframes aurora-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-100px, 100px) scale(1.08); }
+}
+
+@keyframes aurora-c {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(90px, -90px) scale(0.92); }
+}
+
+@keyframes bubble-float {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(12px, -30px); }
+  50% { transform: translate(-8px, -56px); }
+  75% { transform: translate(14px, -28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .bg-aurora,
+  .bg-bubble,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
 }
 

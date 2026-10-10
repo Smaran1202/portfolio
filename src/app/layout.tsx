@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { ChatProvider } from "@/components/ChatProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,6 +68,13 @@ export const metadata: Metadata = {
   },
 };
 
+// viewport-fit=cover exposes env(safe-area-inset-*) for the floating chat button.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -78,7 +87,7 @@ const jsonLd = {
     "url": "https://smaran.dev",
     "sameAs": [
       "https://github.com/Smaran1202",
-      "https://www.linkedin.com/in/smaran-pidathala-9756b527b/"
+      "https://www.linkedin.com/in/smaran-pidathala/"
     ],
     "knowsAbout": [
       "AI Agents",
@@ -92,10 +101,22 @@ const jsonLd = {
       "Vector Databases",
       "Qdrant",
       "ChromaDB",
-      "FAISS"
+      "PyTorch"
     ]
   }
 };
+
+// Dark is the default theme (no class needed). Runs before hydration so a
+// stored "light" preference applies immediately, with no flash of dark-then-light.
+const noFlashThemeScript = `
+(function() {
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -106,14 +127,20 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: noFlashThemeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider>
+          <ChatProvider>{children}</ChatProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

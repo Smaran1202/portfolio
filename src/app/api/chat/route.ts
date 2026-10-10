@@ -9,15 +9,16 @@ Siva's Portfolio Details:
 - About: AI Engineer and Full-Stack Developer specializing in architecting next-generation cognitive systems. Spans context-aware RAG pipelines, multi-agent planners with LangGraph, and high-performance web applications (FastAPI, Next.js, PostgreSQL, vector databases).
 - Internship: AI Intern at VISWAM.AI (June 2025 - July 2025) in partnership with Meta, IIIT Hyderabad, and Swecha Telangana. Contributed to Indian language LLMs, preprocessed multilingual datasets, designed evaluation frameworks.
 - Core Skills:
-  - Agentic AI & LLMs: LangGraph / LangChain, Multi-Agent Systems, RAG, Vector Databases (Qdrant, ChromaDB, FAISS), Semantic Search, Function Calling, Prompt Engineering.
-  - Core Languages: Python, TypeScript, JavaScript, SQL, C++, Java.
+  - Agentic AI & LLMs: LangGraph / LangChain, Multi-Agent Systems, RAG, Vector Databases (Qdrant, ChromaDB), Semantic Search, PyTorch, Prompt Engineering.
+  - Core Languages: Python, TypeScript, JavaScript, SQL, Java.
   - Web & API: Next.js, React.js, FastAPI, Express.js, Tailwind CSS, Node.js.
-  - Cloud: GCP, Vertex AI, Gemini API, GitHub CI/CD, PostgreSQL, MongoDB.
+  - Cloud: GCP, Vertex AI, Gemini API, GitHub CI/CD, PostgreSQL, MongoDB, Vercel, Railway.
 - Projects:
-  1. AgentOS: Enterprise-grade multi-agent workspace (LangGraph, Next.js, FastAPI, Qdrant).
+  1. AgentOS: Enterprise-grade multi-agent workspace (LangGraph, Next.js, FastAPI, PostgreSQL, Qdrant).
   2. DocIntel: Multi-cloud document intelligence platform (FastAPI, React, PostgreSQL, ChromaDB, Gemini).
-  3. VeriDocs: Semantic document comparison and Q&A application (React, Vite, FastAPI, FAISS, Groq).
-- Contact: Email (smaran1244@gmail.com), GitHub (https://github.com/Smaran1202), LinkedIn (https://www.linkedin.com/in/smaran-pidathala-9756b527b/).
+  3. LivingArchitecture: Self-hosted tool that tracks a codebase's architecture evolution over commit history into an interactive diagram timeline (FastAPI, LangGraph, Qdrant, Next.js, Mermaid).
+- Achievements & Certifications: National AI/ML Hackathon Participant (IIT Hyderabad, AVEVA YUVAAN), Deloitte Data Analytics Job Simulation (Forage), Python for Data Professionals (Codebasics), MERN Full Stack Development (Blackbucks).
+- Contact: Email (smaran1244@gmail.com), GitHub (https://github.com/Smaran1202), LinkedIn (https://www.linkedin.com/in/smaran-pidathala/).
 
 Instructions:
 - Be concise and recruiters-oriented. Keep responses to 2-3 sentences where possible.
